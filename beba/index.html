@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PISMO ZA BUBICU 💕</title>
+
+<style>
+:root {
+  --wine:#641b2b;
+  --wine2:#8e3044;
+  --gold:#d6ad62;
+  --paper:#fff4df;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  display:grid;
+  place-items:center;
+  padding:28px 14px;
+  color:#4d2630;
+  background:
+    radial-gradient(circle at 20% 15%, #78404b 0, transparent 32%),
+    radial-gradient(circle at 85% 80%, #321b2a 0, transparent 35%),
+    linear-gradient(135deg,#1e1725,#4b2635 55%,#211722);
+  font-family:Georgia,'Times New Roman',serif;
+}
+
+.glow {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.55;
+  background:radial-gradient(ellipse at 50% 50%, transparent 25%, #100c17 100%);
+  z-index:0;
+}
+
+/* SLIKE KOJE PADAJU */
+.photo-fall {
+  position:fixed;
+  top:-180px;
+  width:95px;
+  height:120px;
+  object-fit:cover;
+  border-radius:12px;
+  opacity:.38;
+  pointer-events:none;
+  z-index:0;
+  box-shadow:0 4px 15px #0005;
+  animation:photoFall linear infinite;
+}
+
+@keyframes photoFall {
+  0% {
+    transform:translateY(-15vh) rotate(-12deg);
+  }
+  100% {
+    transform:translateY(120vh) rotate(25deg);
+  }
+}
+
+.snow {
+  position:fixed;
+  top:-12px;
+  color:#fff8e9;
+  opacity:.75;
+  pointer-events:none;
+  animation:fall linear infinite;
+  text-shadow:0 0 8px #fff;
+  z-index:0;
+}
+
+@keyframes fall {
+  to { transform:translateY(110vh) rotate(360deg); }
+}
+
+.scene {
+  position:relative;
+  width:min(92vw,570px);
+  text-align:center;
+  z-index:1;
+}
+
+h1 {
+  color:#fff0d8;
+  font-size:clamp(27px,6vw,40px);
+  font-weight:normal;
+  margin:0 0 10px;
+}
+
+.hint {
+  color:#e7c9bd;
+  font:13px Arial,sans-serif;
+  letter-spacing:.5px;
+  margin:0 0 34px;
+}
+
+.envelope-wrap {
+  height:285px;
+  position:relative;
+  perspective:1000px;
+  cursor:pointer;
+}
+
+.envelope {
+  position:absolute;
+  width:min(100%,440px);
+  height:250px;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  background:linear-gradient(145deg,#8c2d43,#581727);
+  border-radius:5px 5px 12px 12px;
+  box-shadow:0 22px 55px #09070d99;
+}
+
+.letter {
+  position:absolute;
+  z-index:2;
+  left:5%;
+  width:90%;
+  height:225px;
+  bottom:8px;
+  padding:25px 22px;
+  overflow:hidden;
+  background:linear-gradient(#fff8e9,#f4e3c6);
+  box-shadow:0 5px 18px #160b1099;
+  transform:translateY(0);
+  visibility:hidden;
+  transition:
+    transform 1.15s .25s cubic-bezier(.2,.75,.2,1),
+    height 1s .25s,
+    visibility 0s 1.4s;
+}
+
+.env-front {
+  position:absolute;
+  z-index:4;
+  inset:0;
+  overflow:hidden;
+  border-radius:5px 5px 12px 12px;
+}
+
+.env-front:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(32deg,transparent 49.5%,#a8495b 50%,transparent 50.7%),
+    linear-gradient(-32deg,transparent 49.5%,#742238 50%,transparent 50.7%);
+}
+
+.flap {
+  position:absolute;
+  z-index:5;
+  top:0;
+  left:0;
+  width:100%;
+  height:145px;
+  background:linear-gradient(145deg,#a34255,#742238);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform 1s cubic-bezier(.2,.75,.2,1);
+  backface-visibility:hidden;
+}
+
+.seal {
+  position:absolute;
+  z-index:7;
+  left:50%;
+  top:105px;
+  transform:translateX(-50%);
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#f8df9e;
+  font-size:24px;
+  background:radial-gradient(circle at 35% 30%,#f2d58d,#a66e2c 75%);
+  border:2px solid #f0d18a;
+  box-shadow:0 3px 12px #2a0c17aa;
+  transition:opacity .4s, transform .5s;
+}
+
+.scene.open .flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.scene.open .seal {
+  opacity:0;
+  transform:translateX(-50%) scale(.5);
+}
+
+.scene.open .letter {
+  visibility:visible;
+  transition:
+    transform 1.15s .25s cubic-bezier(.2,.75,.2,1),
+    height 1s .25s,
+    visibility 0s;
+  z-index:8;
+  height:min(520px,70vh);
+  transform:translateY(-150px);
+  overflow:auto;
+}
+
+.scene.open .envelope {
+  z-index:2;
+}
+
+.letter h2 {
+  color:#76263a;
+  font-size:25px;
+  font-weight:normal;
+  margin:0 0 13px;
+}
+
+.letter p {
+  font-size:15px;
+  line-height:1.65;
+  margin:0;
+}
+
+.letter .tiny {
+  color:#a27658;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:15px;
+}
+
+.letter-content {
+  opacity:0;
+  transition:opacity .7s 1s;
+}
+
+.scene.open .letter-content {
+  opacity:1;
+}
+
+.letter p.body {
+  text-align:left;
+  white-space:pre-line;
+}
+
+.signature {
+  margin-top:20px;
+  color:#76263a;
+  font-style:italic;
+  font-size:19px;
+  text-align:right;
+}
+
+.again {
+  margin-top:24px;
+  border:1px solid #d6ad62;
+  background:transparent;
+  color:#f7e5c7;
+  padding:11px 19px;
+  border-radius:30px;
+  cursor:pointer;
+  font:12px Arial,sans-serif;
+  letter-spacing:1px;
+}
+
+.again:hover {
+  background:#ffffff14;
+}
+
+@media(max-width:480px) {
+  .envelope-wrap { height:260px; }
+  .envelope { height:220px; }
+  .flap { height:128px; }
+  .seal { top:92px; }
+
+  .letter {
+    height:198px;
+    padding:20px 17px;
+  }
+
+  .scene.open .letter {
+    transform:translateY(-130px);
+    height:min(500px,68vh);
+  }
+
+  .letter h2 { font-size:22px; }
+  .letter p { font-size:14px; }
+
+  .photo-fall {
+    width:70px;
+    height:90px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<main class="scene" id="scene">
+
+<h1>PISMO ZA MOJU BEBU</h1>
+
+<p class="hint" id="hint">
+Dodirni kovertu i otvori svoje iznenađenje ♡
+</p>
+
+<div class="envelope-wrap" id="openEnvelope"
+role="button" tabindex="0"
+aria-label="Otvori ljubavno pismo">
+
+<div class="envelope">
+
+<div class="letter">
+<div class="letter-content">
+
+<h2>Za moju Bubicu,</h2>
+
+<p class="body">Bubice moja, znam da nas ovi usrani kilometri ponekad dijele, ali koliki god bili, nikada ne mogu promijeniti koliko mi znacis. Voljeo bih da danas mogu da budem pored tebe, da te zagrlim najjace i da te ceskam, gnjecim itd. To je sve umjesto sto ti pisem.
+
+Ipak, dok ne dodje dan kada vise necemo morati da brojimo kilometre, zelim da znas da si dio svakog mog dana. Uljepsas mi i obicne dane, trenutke, izmamis mi osmijeh i kad sam smoren i ucinis da se radujem svemu sto nas ceka kad konacno dodjes.
+
+Ako bih mogao da ti poklonim samo jednu stvar, poklonio bih ti mogucnost da sebe vidis mojim ocima, da vidis koliko si posebna, koliko si voljena i koliko sam srecan sto bas tebe, moju malu Bubicu, imam.
+
+Jedva cekam sve zagrljaje, da me ceskas, da te gnjecim, ljubim i grlim i sve ostalo sto nas ceka kad dodjes, sve nase male trenutke i dan kada ce "nedostajes mi" konacno postati "tu sam" ili "vidimo se brzo"..</p>
+
+<div class="signature">
+Volim te, Bubice moja, vise nego sto stane u ovo pismo. 💕
+</div>
+
+<div class="tiny">
+NE ZANM JESAM LI TI REKAO DA MI NEDOSTAJES
+</div>
+
+</div>
+</div>
+
+<div class="env-front"></div>
+<div class="flap"></div>
+<div class="seal">♡</div>
+
+</div>
+</div>
+
+<button class="again" id="again" type="button" hidden>
+PROČITAJ PONOVO AKO OCES
+</button>
+
+</main>
+
+<script>
+const scene = document.getElementById('scene');
+const envelope = document.getElementById('openEnvelope');
+const hint = document.getElementById('hint');
+const again = document.getElementById('again');
+
+function openLetter() {
+  if (scene.classList.contains('open')) return;
+
+  scene.classList.add('open');
+  hint.textContent = 'Malo iznenađenje od nekoga kome mnogo značiš ♡';
+  again.hidden = false;
+}
+
+envelope.addEventListener('click', openLetter);
+
+envelope.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openLetter();
+  }
+});
+
+again.addEventListener('click', () => {
+  scene.classList.remove('open');
+  hint.textContent = 'Dodirni kovertu i otvori svoje iznenađenje ♡';
+  again.hidden = true;
+});
+
+const photos = [
+  'slika1.jpg',
+  'slika2.jpg',
+  'slika3.jpg',
+  'slika4.jpg',
+  'slika5.jpg'
+];
+
+for (let i = 0; i < photos.length; i++) {
+  const photo = document.createElement('img');
+  photo.src = photos[i];
+  photo.className = 'photo-fall';
+  photo.alt = '';
+  photo.style.left = (5 + i * 19) + 'vw';
+  photo.style.animationDuration = (13 + i * 3) + 's';
+  photo.style.animationDelay = (-i * 4) + 's';
+  document.body.appendChild(photo);
+}
+
+/* SNIJEG */
+for (let i = 0; i < 34; i++) {
+  const flake = document.createElement('span');
+  flake.className = 'snow';
+  flake.textContent = ['✧','❄','·','✦'][Math.floor(Math.random()*4)];
+  flake.style.left = Math.random()*100+'vw';
+  flake.style.animationDuration = (8+Math.random()*13)+'s';
+  flake.style.animationDelay = (-Math.random()*18)+'s';
+  flake.style.fontSize = (8+Math.random()*13)+'px';
+  document.body.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
